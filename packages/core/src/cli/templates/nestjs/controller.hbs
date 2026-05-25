@@ -1,0 +1,37 @@
+{{#if (eq ext "ts")}}import { All, Controller, Req, Res } from "@nestjs/common";
+import webhookConfig from "{{configImportPath}}";
+import { NestWebhookHandler } from "@webhookkit/webhook-client-nestjs";
+
+@Controller("webhooks/{{source}}")
+export class {{sourceClass}}Controller {
+  private readonly handler = new NestWebhookHandler(webhookConfig);
+
+  @All()
+  async handle(@Req() req: any, @Res() res: any): Promise<void> {
+    return this.handler.handle({
+      req,
+      res,
+      source: "{{source}}",
+    });
+  }
+}
+{{else}}import { All, Controller, Req, Res } from "@nestjs/common";
+import webhookConfig from "{{configImportPath}}";
+import { NestWebhookHandler } from "@webhookkit/webhook-client-nestjs";
+
+@Controller("webhooks/{{source}}")
+export class {{sourceClass}}Controller {
+  constructor() {
+    this.handler = new NestWebhookHandler(webhookConfig);
+  }
+
+  @All()
+  async handle(@Req() req, @Res() res) {
+    return this.handler.handle({
+      req,
+      res,
+      source: "{{source}}",
+    });
+  }
+}
+{{/if}}

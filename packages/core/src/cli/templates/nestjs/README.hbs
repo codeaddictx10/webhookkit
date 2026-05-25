@@ -1,0 +1,21 @@
+# NestJS webhook bootstrap
+
+Generated files:
+
+- `webhookkit.config.{{ext}}`
+- `{{srcDir}}/webhookkit/webhook.controller.{{ext}}`
+- `{{srcDir}}/webhookkit/webhook.module.{{ext}}`
+- `{{srcDir}}/webhookkit/processors/{{source}}.processor.{{ext}}`
+{{#if usesPrisma}}- `prisma/webhookkit.schema.prisma`
+{{/if}}{{#if usesMongoose}}- `{{srcDir}}/webhookkit/persistence/webhook-call.model.{{ext}}`
+{{/if}}
+
+Next steps:
+
+1. Install runtime packages: `{{packageManager}} add @webhookkit/webhook-client @webhookkit/webhook-client-nestjs{{storagePackageInstall}}`
+2. Register the generated module/controller in your Nest application.
+3. Ensure Nest preserves the raw request body for this route.
+{{#if usesPrisma}}4. Merge `prisma/webhookkit.schema.prisma` into your Prisma schema, then run your migration flow.
+{{else}}{{#if usesMongoose}}4. Connect Mongoose before the webhook controller starts handling requests.
+{{else}}4. Replace the default in-memory store with your production storage setup.
+{{/if}}{{/if}}

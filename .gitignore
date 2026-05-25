@@ -1,0 +1,13 @@
+node_modules
+.pnpm-store
+.cache
+
+packages/*/dist
+examples/*/dist
+
+examples/*/prisma/dev.db
+examples/*/prisma/dev.db-journal
+
+*.log
+
+.idea

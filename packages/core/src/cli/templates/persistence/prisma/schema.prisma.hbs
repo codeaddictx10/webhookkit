@@ -1,0 +1,22 @@
+model WebhookCall {
+  id              String   @id @default(cuid())
+  source          String
+  method          String
+  url             String?
+  headers         Json
+  rawBody         String
+  rawBodyEncoding String   @default("utf8")
+  payload         Json?
+  signatureHeader String?
+  status          String   @default("received")
+  attemptCount    Int      @default(0)
+  meta            Json?
+  receivedAt      DateTime @default(now())
+  processedAt     DateTime?
+  failedAt        DateTime?
+  errorMessage    String?
+  errorStack      String?
+
+  @@index([source, receivedAt])
+  @@index([status, receivedAt])
+}

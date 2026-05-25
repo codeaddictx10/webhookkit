@@ -1,0 +1,32 @@
+{{#if usesPrisma}}import { defineQueue, defineWebhookConfig } from "@webhookkit/webhook-client";
+import { createPrismaWebhookStore } from "@webhookkit/webhook-client-prisma";
+import * as prismaModule from "{{prismaClientImport}}";
+{{else}}{{#if usesMongoose}}import { defineQueue, defineWebhookConfig } from "@webhookkit/webhook-client";
+import { createMongooseWebhookStore } from "@webhookkit/webhook-client-mongoose";
+import { webhookCallModel } from "./{{sourceRootDir}}webhookkit/persistence/webhook-call.model.{{moduleExt}}";
+{{else}}import { defineQueue, defineWebhookConfig, createInMemoryWebhookStore } from "@webhookkit/webhook-client";
+{{/if}}{{/if}}
+import { create{{processorClass}} } from "./{{sourceRootDir}}webhookkit/processors/{{source}}.processor.{{moduleExt}}";
+{{#if usesPrisma}}
+
+const prisma = prismaModule.prisma ?? prismaModule.default;
+{{/if}}
+
+export default defineWebhookConfig({
+  sources: [
+    {
+      name: "{{source}}",
+      signingSecret: process.env.{{sourceEnvKey}} ?? "",
+      signatureHeaderName: "x-webhook-signature",
+      processor: create{{processorClass}}(),
+      {{#if usesPrisma}}store: createPrismaWebhookStore({ prisma }),
+      {{else}}{{#if usesMongoose}}store: createMongooseWebhookStore({ model: webhookCallModel }),
+      {{else}}store: createInMemoryWebhookStore(),
+      {{/if}}{{/if}}
+      queue: defineQueue({
+        driver: "async",
+      }),
+      retentionDays: 30,
+    },
+  ],
+});

@@ -1,0 +1,55 @@
+{
+  "name": "@webhookkit/webhook-client-mongoose",
+  "version": "0.1.0-beta.0",
+  "description": "Mongoose storage adapter for webhookkit webhook persistence.",
+  "license": "MIT",
+  "author": "CodeAddictx",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "webhook",
+    "mongoose",
+    "mongodb",
+    "nodejs"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codeaddictx10/webhookkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codeaddictx10/webhookkit/issues"
+  },
+  "homepage": "https://github.com/codeaddictx10/webhookkit#readme",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@webhookkit/webhook-client": "workspace:*",
+    "@webhookkit/webhook-types": "workspace:*"
+  },
+  "peerDependencies": {
+    "mongoose": "^8.0.0"
+  }
+}

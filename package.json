@@ -1,0 +1,28 @@
+{
+  "name": "@webhookkit/workspace",
+  "private": true,
+  "description": "Webhookkit monorepo for framework-aware webhook ingestion, persistence, and processing in Node.js.",
+  "license": "MIT",
+  "author": "CodeAddictx",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "check": "pnpm -r typecheck",
+    "test:unit": "pnpm -r build && node --test packages/core/test/**/*.test.mjs",
+    "test:examples": "node scripts/verify-examples.mjs",
+    "test": "pnpm test:unit && pnpm test:examples",
+    "release:check": "pnpm test && pnpm release:dry-run",
+    "release:dry-run": "NPM_CONFIG_CACHE=.npm-cache pnpm -r --filter \"./packages/*\" publish --access public --dry-run --no-git-checks",
+    "release:publish": "pnpm -r --filter \"./packages/*\" publish --access public --no-git-checks --tag beta"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/fs-extra": "^11.0.4",
+    "@types/prompts": "^2.4.9",
+    "typescript": "^5.8.3"
+  }
+}

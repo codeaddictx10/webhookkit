@@ -1,0 +1,86 @@
+{
+  "name": "@webhookkit/webhook-client",
+  "version": "0.1.0-beta.0",
+  "description": "Core engine and CLI for receiving, persisting, replaying, and processing webhooks in Node.js apps.",
+  "license": "MIT",
+  "author": "CodeAddictx",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "bin": {
+    "webhook": "./dist/cli/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./config-loader": {
+      "types": "./dist/config-loader.d.ts",
+      "default": "./dist/config-loader.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    },
+    "./defaults": {
+      "types": "./dist/defaults.d.ts",
+      "default": "./dist/defaults.js"
+    },
+    "./cli": {
+      "types": "./dist/cli/program.d.ts",
+      "default": "./dist/cli/program.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "webhook",
+    "webhooks",
+    "nodejs",
+    "express",
+    "nestjs",
+    "prisma",
+    "mongoose",
+    "queue",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codeaddictx10/webhookkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codeaddictx10/webhookkit/issues"
+  },
+  "homepage": "https://github.com/codeaddictx10/webhookkit#readme",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/codeaddictx10"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node -e \"require('fs-extra').removeSync('dist')\" && tsc -p tsconfig.json && node -e \"require('fs-extra').copySync('src/cli/templates','dist/cli/templates')\" && chmod +x dist/cli/bin.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@webhookkit/webhook-types": "workspace:*",
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "execa": "^9.6.1",
+    "fs-extra": "^11.3.4",
+    "handlebars": "^4.7.9",
+    "ora": "^9.3.0",
+    "prompts": "^2.4.2"
+  }
+}

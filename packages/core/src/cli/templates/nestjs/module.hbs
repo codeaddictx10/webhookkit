@@ -1,0 +1,13 @@
+import { Module } from "@nestjs/common";
+import type { DynamicModule } from "@nestjs/common";
+import { {{sourceClass}}Controller } from "./webhook.controller.{{moduleExt}}";
+
+@Module({})
+export class {{sourceClass}}Module {
+  static register(): DynamicModule {
+    return {
+      module: {{sourceClass}}Module,
+      controllers: [{{sourceClass}}Controller],
+    };
+  }
+}

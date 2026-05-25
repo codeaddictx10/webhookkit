@@ -1,0 +1,26 @@
+{{#if (eq ext "ts")}}import type { Express } from "express";
+import { webhookExpressRoute } from "@webhookkit/webhook-client-express";
+import webhookConfig from "{{configImportPath}}";
+
+export function registerWebhookRoutes(app: Express): void {
+  app.use(
+    "/webhooks/{{source}}",
+    webhookExpressRoute({
+      config: webhookConfig,
+      source: "{{source}}",
+    }),
+  );
+}
+{{else}}import { webhookExpressRoute } from "@webhookkit/webhook-client-express";
+import webhookConfig from "{{configImportPath}}";
+
+export function registerWebhookRoutes(app) {
+  app.use(
+    "/webhooks/{{source}}",
+    webhookExpressRoute({
+      config: webhookConfig,
+      source: "{{source}}",
+    }),
+  );
+}
+{{/if}}

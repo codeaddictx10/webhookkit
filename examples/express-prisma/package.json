@@ -1,0 +1,23 @@
+{
+  "name": "@webhookkit/example-express-prisma",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check webhookkit.config.js && node --check src/main.js && node --check src/lib/prisma.js && node --check src/webhookkit/index.js && node --check src/webhookkit/register-routes.js && node --check src/webhookkit/processors/github.processor.js",
+    "dev": "node --watch src/main.js",
+    "start": "node src/main.js",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push",
+    "db:setup": "node ../../scripts/setup-example-sqlite.mjs prisma/dev.db"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@webhookkit/webhook-client": "workspace:*",
+    "@webhookkit/webhook-client-express": "workspace:*",
+    "@webhookkit/webhook-client-prisma": "workspace:*",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.3"
+  }
+}

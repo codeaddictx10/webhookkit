@@ -1,0 +1,19 @@
+{{#if usesPrisma}}# Prisma persistence
+
+The generated `prisma/webhookkit.schema.prisma` file is a schema fragment, not a second Prisma entrypoint.
+
+Next steps:
+
+1. Copy the `WebhookCall` model block into your main `prisma/schema.prisma`.
+2. Run `prisma generate` and your normal migration or push flow.
+3. Keep the `webhookkit.config.{{ext}}` Prisma client import pointed at your real app client instance.
+{{else}}{{#if usesMongoose}}# Mongoose persistence
+
+The generated `webhook-call.model.{{ext}}` file gives you a ready-to-use model that matches the webhook store adapter.
+
+Next steps:
+
+1. Ensure your application connects to MongoDB before handling webhook routes or controllers.
+2. Import `webhookCallModel` only after your Mongoose connection bootstrap is in place.
+3. Keep the generated schema indexes unless you have a stronger project-specific indexing strategy.
+{{/if}}{{/if}}

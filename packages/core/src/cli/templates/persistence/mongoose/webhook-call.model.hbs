@@ -1,0 +1,33 @@
+{{#if (eq ext "ts")}}import mongoose, { Schema } from "mongoose";
+import {
+  applyWebhookCallSchemaIndexes,
+  webhookCallSchemaDefinition,
+} from "@webhookkit/webhook-client-mongoose";
+
+const webhookCallSchema = new Schema(webhookCallSchemaDefinition, {
+  collection: "webhook_calls",
+  minimize: false,
+  versionKey: false,
+});
+
+applyWebhookCallSchemaIndexes(webhookCallSchema);
+
+export const webhookCallModel =
+  mongoose.models.WebhookkitWebhookCall ?? mongoose.model("WebhookkitWebhookCall", webhookCallSchema);
+{{else}}import mongoose, { Schema } from "mongoose";
+import {
+  applyWebhookCallSchemaIndexes,
+  webhookCallSchemaDefinition,
+} from "@webhookkit/webhook-client-mongoose";
+
+const webhookCallSchema = new Schema(webhookCallSchemaDefinition, {
+  collection: "webhook_calls",
+  minimize: false,
+  versionKey: false,
+});
+
+applyWebhookCallSchemaIndexes(webhookCallSchema);
+
+export const webhookCallModel =
+  mongoose.models.WebhookkitWebhookCall ?? mongoose.model("WebhookkitWebhookCall", webhookCallSchema);
+{{/if}}

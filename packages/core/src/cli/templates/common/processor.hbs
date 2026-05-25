@@ -1,0 +1,21 @@
+{{#if (eq ext "ts")}}import type { ProcessWebhookInput, WebhookProcessor } from "@webhookkit/webhook-client";
+
+export class {{processorClass}} implements WebhookProcessor {
+  async handle(input: ProcessWebhookInput): Promise<void> {
+    console.log("process {{source}} webhook", input.call.id, input.call.source);
+  }
+}
+
+export function create{{processorClass}}(): {{processorClass}} {
+  return new {{processorClass}}();
+}
+{{else}}export class {{processorClass}} {
+  async handle(input) {
+    console.log("process {{source}} webhook", input.call.id, input.call.source);
+  }
+}
+
+export function create{{processorClass}}() {
+  return new {{processorClass}}();
+}
+{{/if}}

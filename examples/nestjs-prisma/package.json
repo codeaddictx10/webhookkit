@@ -1,0 +1,30 @@
+{
+  "name": "@webhookkit/example-nestjs-prisma",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "dev": "node --watch --loader ts-node/esm src/main.ts",
+    "start": "node dist/src/main.js",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push",
+    "db:setup": "node ../../scripts/setup-example-sqlite.mjs prisma/dev.db"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.8",
+    "@nestjs/core": "^11.1.8",
+    "@nestjs/platform-express": "^11.1.8",
+    "@prisma/client": "^6.19.3",
+    "@webhookkit/webhook-client": "workspace:*",
+    "@webhookkit/webhook-client-nestjs": "workspace:*",
+    "@webhookkit/webhook-client-prisma": "workspace:*",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "prisma": "^6.19.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
+}
